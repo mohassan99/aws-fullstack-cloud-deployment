@@ -115,14 +115,9 @@ def create_db_table():
         raise RuntimeError(f"Table creation failed: {str(e)}")
 
 def insert_data_into_db(payload):
-    """
-    Stub for database communication.
-    Implement this function to insert the data into the database.
-    NOTE: Our autograder will automatically insert data into the DB automatically keeping in mind the explained SCHEMA, you dont have to insert your own data.
-    """
+    """Insert one event into the events table (creating the table if needed)."""
     create_db_table()
-    # TODO: Implement the database call    
-    
+
     insert_sql = """
     INSERT INTO events (title, description, image_url, date, location)
     VALUES (%s, %s, %s, %s, %s)
@@ -147,17 +142,8 @@ def insert_data_into_db(payload):
         logging.exception("Failed to insert event")
         raise RuntimeError(f"Insert failed: {str(e)}")
 
-#Database Function Stub
 def fetch_data_from_db():
-    """
-    Stub for database communication.
-    Implement this function to fetch your data from the database.
-    """
-    # TODO: Implement the database call
-    
-    """
-    Fetch all events ordered by date ascending and return JSON-ready rows.
-    """
+    """Fetch all events ordered by date ascending and return JSON-ready rows."""
     create_db_table()
 
     select_sql = """
