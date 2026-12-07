@@ -1,6 +1,6 @@
-### aws-fullstack-cloud-deployment
+# AWS Full-Stack Cloud Deployment
+
 Full-stack cloud application deployed using AWS S3, Elastic Beanstalk, RDS, and CI/CD pipelines.
-### AWS Full-Stack Cloud Deployment
 
 ## Overview
 
@@ -65,10 +65,11 @@ GitHub → CodePipeline → CodeBuild → Deployment
 
 The backend is implemented as a **Flask REST API** and deployed to Elastic Beanstalk.
 
-Example endpoints:
+Endpoints:
 
-- GET /events
-- POST /events
+- `GET /data` — list all events, ordered by date
+- `POST /events` — add an event
+- `GET /health` — health check
 
 
 The backend performs the following operations:
@@ -106,6 +107,8 @@ Pipeline workflow:
 4. Frontend assets deploy to Amazon S3.
 5. Backend application deploys to Elastic Beanstalk.
 6. Logs are stored in Amazon S3.
+
+The CodeBuild build specification files are not included in this repo; the screenshots below show the deployed pipeline.
 
 ---
 
