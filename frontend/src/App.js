@@ -13,7 +13,7 @@ const API_BASE = process.env.REACT_APP_API_BASE_URL;
 const FETCH_EVENTS_URL = `${API_BASE}/data`;
 const ADD_EVENT_URL = `${API_BASE}/events`;
 
-// TODO: Implement this function to fetch event data from your backend.
+// Fetch event data from the backend.
 // Return the parsed JSON (an array of event objects)
 const fetchEvents = async () => {
   const response = await fetch(FETCH_EVENTS_URL);
@@ -30,13 +30,11 @@ function App({}) {
   const [query, setQuery] = useState('');
   const [showForm, setShowForm] = useState(false);
 
-  // TODO: Use useQuery to fetch events
   const { data: events = [], isLoading, error } = useQuery({
     queryKey: ['events'],
     queryFn: fetchEvents,
   });
 
-  // TODO: Implement addEvent function that sends POST request to backend
   const addEvent = async (newEvent) => {
     const response = await fetch(ADD_EVENT_URL, {
       method: 'POST',
@@ -53,7 +51,6 @@ function App({}) {
     return await response.json();
   };
 
-  // TODO: Use useMutation to call addEvent
   const mutation = useMutation({
     mutationFn: addEvent,
     onSuccess: () => {
@@ -62,7 +59,6 @@ function App({}) {
     },
   });
 
-  // TODO: Hook form submission to mutation
   const handleAddEvent = (newEvent) => {
     mutation.mutate(newEvent);
   };
