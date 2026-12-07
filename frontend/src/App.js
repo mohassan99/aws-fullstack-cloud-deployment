@@ -6,10 +6,10 @@ import AddEventForm from './components/AddEventForm';
 import './App.css';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 
-// Note you will have to update this env variable in your Frontend/buildspec.yml with your created beanstalk URL.
+// Backend base URL (the Elastic Beanstalk endpoint), set at build time.
 const API_BASE = process.env.REACT_APP_API_BASE_URL;
 
-// use this endpoints URLs for your fetching and adding logic that you will implement.
+// Endpoints for listing and adding events.
 const FETCH_EVENTS_URL = `${API_BASE}/data`;
 const ADD_EVENT_URL = `${API_BASE}/events`;
 
